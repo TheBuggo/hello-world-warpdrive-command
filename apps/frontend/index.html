@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="WarpDrive command hello world preview application.">
+  <title>WarpDrive Command Preview</title>
+  <link rel="icon" href="/assets/warpdrive-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="WarpDrive Command Preview home">
+        <img src="/assets/warpdrive-mark.svg" alt="" width="36" height="36">
+        <span>WarpDrive Preview</span>
+      </a>
+      <nav class="topbar-actions" aria-label="Backend links">
+        <a id="docsLink" class="icon-button text-button" href="%API_BASE_URL%/docs" target="_blank" rel="noreferrer">
+          <span aria-hidden="true">[]</span>
+          API Docs
+        </a>
+        <a id="openApiLink" class="icon-button" href="%API_BASE_URL%/openapi.json" target="_blank" rel="noreferrer" aria-label="OpenAPI JSON">
+          <span aria-hidden="true">{}</span>
+        </a>
+        <button id="refreshButton" class="icon-button" type="button" aria-label="Refresh preview data">
+          <span aria-hidden="true">↻</span>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="preview-hero" aria-labelledby="pageTitle">
+        <div class="hero-copy">
+          <p class="eyebrow">Full-stack checkpoint</p>
+          <h1 id="pageTitle">WarpDrive Command Preview</h1>
+          <p id="helloMessage" class="hero-message">Connecting to the backend...</p>
+          <div class="hero-actions" aria-label="Service status">
+            <span id="apiStatus" class="status-pill pending">Checking API</span>
+            <span id="apiBase" class="api-base">http://localhost:3000</span>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <img src="/assets/command-preview.svg" alt="" width="520" height="360">
+        </div>
+      </section>
+
+      <section class="dashboard-grid" aria-label="Preview dashboard">
+        <article class="panel status-panel">
+          <div class="panel-heading">
+            <h2>Backend Status</h2>
+            <span id="uptimeValue" class="metric">--</span>
+          </div>
+          <dl class="status-list">
+            <div>
+              <dt>Service</dt>
+              <dd id="serviceName">--</dd>
+            </div>
+            <div>
+              <dt>Environment</dt>
+              <dd id="environmentName">--</dd>
+            </div>
+            <div>
+              <dt>Version</dt>
+              <dd id="versionValue">--</dd>
+            </div>
+          </dl>
+        </article>
+
+        <article class="panel cards-panel">
+          <div class="panel-heading">
+            <h2>Preview Data</h2>
+            <span id="cardsTimestamp" class="timestamp">--</span>
+          </div>
+          <div id="previewCards" class="preview-cards" aria-live="polite"></div>
+        </article>
+
+        <article class="panel echo-panel">
+          <div class="panel-heading">
+            <h2>Echo Lab</h2>
+            <button id="sendEchoButton" class="icon-button text-button" type="button">
+              <span aria-hidden="true">▷</span>
+              Send
+            </button>
+          </div>
+          <textarea id="echoInput" aria-label="Echo request JSON">{
+  "message": "Hello from the preview page",
+  "tester": "WarpDrive command",
+  "mode": "preview"
+}</textarea>
+          <pre id="echoOutput" aria-live="polite">Waiting for a payload.</pre>
+        </article>
+
+        <article class="panel links-panel">
+          <h2>Routes</h2>
+          <div id="routeLinks" class="route-links"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    window.WARPDRIVE_API_BASE_URL = '%API_BASE_URL%';
+  </script>
+  <script type="module" src="/src/app.js"></script>
+</body>
+</html>

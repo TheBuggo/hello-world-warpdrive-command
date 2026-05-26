@@ -1,0 +1,267 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "WarpDrive Command Hello World API",
+    "summary": "A tiny API for validating WarpDrive command preview flows.",
+    "version": "0.1.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000",
+      "description": "Local development API"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Preview",
+      "description": "Endpoints used by the WarpDrive preview UI."
+    },
+    {
+      "name": "System",
+      "description": "Operational endpoints for command tooling."
+    }
+  ],
+  "paths": {
+    "/healthz": {
+      "get": {
+        "tags": ["System"],
+        "summary": "Check backend health",
+        "operationId": "getHealth",
+        "responses": {
+          "200": {
+            "description": "Backend is healthy",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/hello": {
+      "get": {
+        "tags": ["Preview"],
+        "summary": "Get a hello world message",
+        "operationId": "getHello",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "WarpDrive tester"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Hello world payload",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelloResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/status": {
+      "get": {
+        "tags": ["Preview"],
+        "summary": "Get runtime status",
+        "operationId": "getStatus",
+        "responses": {
+          "200": {
+            "description": "Runtime status payload",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatusResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/preview-cards": {
+      "get": {
+        "tags": ["Preview"],
+        "summary": "Get frontend preview cards",
+        "operationId": "getPreviewCards",
+        "responses": {
+          "200": {
+            "description": "Preview card collection",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "cards": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/PreviewCard"
+                      }
+                    },
+                    "generatedAt": {
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  },
+                  "required": ["cards", "generatedAt"]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/echo": {
+      "post": {
+        "tags": ["Preview"],
+        "summary": "Echo a JSON payload",
+        "operationId": "postEcho",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              },
+              "example": {
+                "message": "Hello WarpDrive",
+                "mode": "preview"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Echoed payload with server metadata",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EchoResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid JSON payload"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "HealthResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "service": {
+            "type": "string"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": ["ok", "service", "timestamp"]
+      },
+      "HelloResponse": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "audience": {
+            "type": "string"
+          },
+          "requestId": {
+            "type": "string"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": ["message", "audience", "requestId", "timestamp"]
+      },
+      "StatusResponse": {
+        "type": "object",
+        "properties": {
+          "service": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "environment": {
+            "type": "string"
+          },
+          "uptimeSeconds": {
+            "type": "number"
+          },
+          "features": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "links": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        },
+        "required": ["service", "version", "environment", "uptimeSeconds", "features", "links"]
+      },
+      "PreviewCard": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "tone": {
+            "type": "string"
+          }
+        },
+        "required": ["title", "value", "tone"]
+      },
+      "EchoResponse": {
+        "type": "object",
+        "properties": {
+          "received": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "byteLength": {
+            "type": "number"
+          },
+          "serverTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "requestId": {
+            "type": "string"
+          }
+        },
+        "required": ["received", "byteLength", "serverTime", "requestId"]
+      }
+    }
+  }
+}

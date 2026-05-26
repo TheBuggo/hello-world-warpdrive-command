@@ -1,0 +1,19 @@
+{
+  "name": "warpdrive-command-hello-world",
+  "version": "0.1.0",
+  "description": "A tiny full-stack hello world app for WarpDrive command preview testing.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:api": "node apps/backend/server.mjs",
+    "dev:web": "node apps/frontend/server.mjs",
+    "start": "node scripts/dev.mjs",
+    "start:api": "node apps/backend/server.mjs",
+    "start:web": "node apps/frontend/server.mjs",
+    "test": "node --test"
+  }
+}
